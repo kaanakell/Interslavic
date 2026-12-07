@@ -9,6 +9,12 @@ public class CombatEncounter : MonoBehaviour
     [SerializeField] private CombatManager combatManager;
     [SerializeField] private bool disableEnemyOnDefeat = true;
 
+    [Header("Camera")]
+    [SerializeField] private Transform cameraTarget;
+
+    public Transform CameraTarget =>
+        cameraTarget != null ? cameraTarget : transform;
+
     private Combatant combatant;
     private SphereCollider detectionTrigger;
 

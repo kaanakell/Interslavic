@@ -1,4 +1,4 @@
-
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using Unity.Cinemachine;
@@ -34,7 +34,8 @@ public class CombatManager : MonoBehaviour
 
     private PlayerController activePlayerController;
     private PlayerInteractor activeInteractor;
-    [SerializeField] private CinemachineInputAxisController cameraInputController;
+    [SerializeField] private CombatPresentationController presentationController;
+
 
     private bool defending;
     private bool playerWasDefeated;
@@ -118,23 +119,31 @@ public class CombatManager : MonoBehaviour
         defending = false;
         state = CombatState.PlayerTurn;
 
-        // Lock player movement.
         activePlayerController.InputEnabled = false;
 
-        if (cameraInputController != null)
-            cameraInputController.enabled = false;
-
-        // Disable normal NPC/object interactions.
         if (activeInteractor != null)
             activeInteractor.enabled = false;
 
-        combatUI.ShowCombat();
-        RefreshHealthUI();
-
-        combatUI.SetMessage("A battle has begun!");
-        combatUI.ShowActionButtons(true);
+        StartCoroutine(BeginCombatPresentation());
 
         Debug.Log("Combat started.");
+    }
+
+    private IEnumerator BeginCombatPresentation()
+    {
+        if (presentationController != null)
+        {
+            yield return StartCoroutine(
+                presentationController.EnterCombat(
+                    activePlayerController.transform,
+                    currentEncounter.transform,
+                    currentEncounter.CameraTarget));
+        }
+
+        combatUI.ShowCombat();
+        RefreshHealthUI();
+        combatUI.SetMessage("A battle has begun!");
+        combatUI.ShowActionButtons(true);
     }
 
     // --------------------------------------------------
@@ -217,6 +226,7 @@ public class CombatManager : MonoBehaviour
     // WORD SELECTION
     // --------------------------------------------------
 
+
     private void OnWordSelected(CombatWordOption option)
     {
         if (option == null)
@@ -235,42 +245,22 @@ public class CombatManager : MonoBehaviour
         {
             if (wasAttack)
             {
-                int damage = playerCombatant.AttackDamage;
-
-                enemyCombatant.TakeDamage(damage);
-                RefreshHealthUI();
-
-                if (!enemyCombatant.IsAlive)
-                {
-                    FinishBattle(
-                        "Victory! You defeated the enemy.",
-                        true);
-                    return;
-                }
-
-                combatUI.SetMessage(
-                    $"Correct! You dealt {damage} damage.");
+                StartCoroutine(ResolvePlayerAttack());
+                return;
             }
-            else
-            {
-                defending = true;
 
-                combatUI.SetMessage(
-                    "Correct! You prepared your defense.");
-            }
+            defending = true;
+            combatUI.SetMessage("Correct! You prepared your defense.");
         }
         else
         {
             if (wasAttack)
             {
-                combatUI.SetMessage(
-                    "Incorrect word! Your attack failed.");
+                combatUI.SetMessage("Incorrect word! Your attack failed.");
             }
             else
             {
-                combatUI.SetMessage(
-                    "Incorrect word! Your defense failed.");
-
+                combatUI.SetMessage("Incorrect word! Your defense failed.");
                 defending = false;
             }
         }
@@ -278,9 +268,40 @@ public class CombatManager : MonoBehaviour
         EnemyTurn();
     }
 
+
+    private IEnumerator ResolvePlayerAttack()
+    {
+        state = CombatState.EnemyTurn;
+        combatUI.ShowActionButtons(false);
+
+        if (presentationController != null)
+            yield return presentationController.PlayPlayerAttack();
+
+        if (enemyCombatant == null || !enemyCombatant.IsAlive)
+            yield break;
+
+        int damage = playerCombatant.AttackDamage;
+
+        enemyCombatant.TakeDamage(damage);
+        RefreshHealthUI();
+
+        if (!enemyCombatant.IsAlive)
+        {
+            FinishBattle("Victory! You defeated the enemy.", true);
+            yield break;
+        }
+
+        combatUI.SetMessage(
+            $"Correct! You dealt {damage} damage.");
+
+        EnemyTurn();
+    }
+
+
     // --------------------------------------------------
     // ENEMY TURN
     // --------------------------------------------------
+
 
     private void EnemyTurn()
     {
@@ -290,27 +311,39 @@ public class CombatManager : MonoBehaviour
 
         state = CombatState.EnemyTurn;
 
+        StartCoroutine(ResolveEnemyTurn());
+    }
+
+
+    private IEnumerator ResolveEnemyTurn()
+    {
         combatUI.ShowActionButtons(false);
         combatUI.HideWordChoices();
 
-        if (!enemyCombatant.IsAlive ||
+        if (enemyCombatant == null ||
+            playerCombatant == null ||
+            !enemyCombatant.IsAlive ||
             !playerCombatant.IsAlive)
-        {
-            return;
-        }
+            yield break;
+
+        bool wasDefending = defending;
+        defending = false;
 
         int damage = enemyCombatant.AttackDamage;
 
-        if (defending)
+        if (wasDefending)
         {
             damage = Mathf.CeilToInt(
                 damage * (1f - defenseReduction));
+        }
 
-            defending = false;
+        if (presentationController != null)
+        {
+            yield return presentationController.PlayEnemyAttack(
+                wasDefending);
         }
 
         playerCombatant.TakeDamage(damage);
-
         RefreshHealthUI();
 
         if (!playerCombatant.IsAlive)
@@ -318,14 +351,22 @@ public class CombatManager : MonoBehaviour
             FinishBattle(
                 "Defeat! You have been defeated.",
                 false);
-            return;
+
+            yield break;
         }
 
-        combatUI.SetMessage(
-            $"The enemy attacks and deals {damage} damage.");
+        if (wasDefending)
+        {
+            combatUI.SetMessage(
+                $"You blocked the attack! You received {damage} damage.");
+        }
+        else
+        {
+            combatUI.SetMessage(
+                $"The enemy attacks and deals {damage} damage.");
+        }
 
         state = CombatState.PlayerTurn;
-
         combatUI.ShowActionButtons(true);
     }
 
@@ -377,13 +418,13 @@ public class CombatManager : MonoBehaviour
         defending = false;
         playerWasDefeated = false;
 
+        if (presentationController != null)
+            presentationController.ExitCombat();
+
         combatUI.Close();
 
         if (activePlayerController != null)
             activePlayerController.InputEnabled = true;
-
-        if (cameraInputController != null)
-            cameraInputController.enabled = true;
 
         if (activeInteractor != null)
             activeInteractor.enabled = true;

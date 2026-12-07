@@ -1,0 +1,301 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2197697124669966332
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 615383524681521177}
+  m_Layer: 0
+  m_Name: CombatSystems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &615383524681521177
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2197697124669966332}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 55.52311, y: 0, z: -9.2328}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5096647022794154088}
+  - {fileID: 1019601336404472117}
+  - {fileID: 5018198949128337476}
+  - {fileID: 4489557217393797628}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4978102376992476357
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5096647022794154088}
+  - component: {fileID: 2369355851386439786}
+  m_Layer: 0
+  m_Name: CombatManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5096647022794154088
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4978102376992476357}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 615383524681521177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2369355851386439786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4978102376992476357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b25eae84dd93ad24da37195d75836a59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatManager
+  combatUI: {fileID: 3236365994973059998}
+  wordDatabase: {fileID: 1981199373334798292}
+  fleeChance: 0.7
+  defenseReduction: 0.5
+  presentationController: {fileID: 1061869003736292311}
+--- !u!1 &5840960446718925481
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4489557217393797628}
+  - component: {fileID: 1061869003736292311}
+  m_Layer: 0
+  m_Name: CombatPresentation
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4489557217393797628
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5840960446718925481}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 615383524681521177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1061869003736292311
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5840960446718925481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d93064805f45cdf49b7d08a35a1031bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatPresentationController
+  explorationCamera: {fileID: 0}
+  combatCamera: {fileID: 0}
+  explorationCameraInput: {fileID: 0}
+  combatTargetGroup: {fileID: 0}
+  playerCameraTarget: {fileID: 0}
+  rotationDuration: 0.4
+  targetRadius: 0.5
+  targetWeight: 1
+  playerAttackEffect: {fileID: 6010631005975426638, guid: cf6f2fd2faaae4e4ba75991234fc0963, type: 3}
+  enemyAttackEffect: {fileID: 6010631005975426638, guid: cf6f2fd2faaae4e4ba75991234fc0963, type: 3}
+  impactEffect: {fileID: 940370271181891486, guid: 61f153b7107905a42a2a093fe4995f5a, type: 3}
+  shieldEffect: {fileID: 755870952456525774, guid: b3c021c131dec0647834553bd89a85f1, type: 3}
+  playerLungeDistance: 0.65
+  enemyLungeDistance: 0.5
+  minimumAttackDistance: 0.9
+  lungeDuration: 0.18
+  returnDuration: 0.18
+  sidestepDistance: 0.4
+  backwardStepDistance: 0.2
+  sidestepDuration: 0.18
+--- !u!1 &8111653693996550768
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5018198949128337476}
+  - component: {fileID: 3236365994973059998}
+  m_Layer: 0
+  m_Name: CombatUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5018198949128337476
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8111653693996550768}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 615383524681521177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3236365994973059998
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8111653693996550768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 711347380bdf17e4aa748172ab72c630, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatUI
+  combatPanel: {fileID: 0}
+  actionPanel: {fileID: 0}
+  wordChoicePanel: {fileID: 0}
+  resultPanel: {fileID: 0}
+  messageText: {fileID: 0}
+  wordPromptText: {fileID: 0}
+  playerHealthText: {fileID: 0}
+  enemyHealthText: {fileID: 0}
+  resultText: {fileID: 0}
+  attackButton: {fileID: 0}
+  defenseButton: {fileID: 0}
+  fleeButton: {fileID: 0}
+  wordButtonContainer: {fileID: 0}
+  wordButtonPrefab: {fileID: 8326638246622403169, guid: 7fc9e95124e35f046b2adca3ebf3eeb6, type: 3}
+  continueButton: {fileID: 0}
+--- !u!1 &9052615465742800881
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1019601336404472117}
+  - component: {fileID: 1981199373334798292}
+  m_Layer: 0
+  m_Name: CombatWordDatabase
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1019601336404472117
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9052615465742800881}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 615383524681521177}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1981199373334798292
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9052615465742800881}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6932ce97219b5749b59b83708a3109a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombatWordDatabase
+  attackWords:
+  - "me\u010D"
+  - udariti
+  - napad
+  - boj
+  - "oru\u017Eje"
+  - bodnuti
+  - vojna
+  - pobiti
+  - bojevati
+  - bojka
+  - sporiti
+  - bojevnik
+  attackDistractors:
+  - kot
+  - govedo
+  - kategorija
+  - skotnik
+  - voz
+  - karp
+  - karies
+  - koryto
+  - "le\u017Ei\u0161\u010De"
+  - postelj
+  - vozglavje
+  - prostrina
+  defenseWords:
+  - obrana
+  - "za\u0161\u010Dita"
+  - "\u0161\u010Dit"
+  - zaslanjati
+  - "bezpe\u010Dny"
+  - ohrana
+  - "izb\u011Bgti"
+  - "kr\u010Dati s\u0119"
+  - "podc\u011Bnjati"
+  - obstanoviti
+  defenseDistractors:
+  - ograda
+  - "dr\u011Bn"
+  - "ma\u0161ina"
+  - kniga
+  - jabloko
+  - jelo
+  - "\u010Duvstvo"
+  - zub
+  - kol
+  - "\u017Eaba"
