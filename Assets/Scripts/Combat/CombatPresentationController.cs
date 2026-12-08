@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 using Unity.Cinemachine;
@@ -18,6 +17,8 @@ public class CombatPresentationController : MonoBehaviour
 
     [Header("Character Rotation")]
     [SerializeField, Min(0.01f)] private float rotationDuration = 0.4f;
+    [Tooltip("The child object PlayerController turns (the same one assigned as Visuals there).")]
+    [SerializeField] private Transform playerVisuals;
 
     [Header("Target Group Settings")]
     [SerializeField, Min(0.01f)] private float targetRadius = 0.5f;
@@ -45,6 +46,9 @@ public class CombatPresentationController : MonoBehaviour
 
     private Transform playerRoot;
     private Transform enemyRoot;
+
+    // The transform that actually turns the player (Visuals child, or the root as a fallback).
+    private Transform playerTurnTarget;
 
     private CharacterController playerCharacterController;
 
@@ -82,10 +86,12 @@ public class CombatPresentationController : MonoBehaviour
         playerRoot = player;
         enemyRoot = enemy;
 
+        playerTurnTarget = playerVisuals != null ? playerVisuals : playerRoot;
+
         playerCharacterController =
             playerRoot.GetComponent<CharacterController>();
 
-        originalPlayerRotation = playerRoot.rotation;
+        originalPlayerRotation = playerTurnTarget.rotation;
         originalEnemyRotation = enemyRoot.rotation;
 
         originalExplorationPriority = explorationCamera.Priority.Value;
@@ -128,7 +134,7 @@ public class CombatPresentationController : MonoBehaviour
         Quaternion enemyTargetRotation =
             Quaternion.LookRotation(-directionToEnemy);
 
-        Quaternion playerStart = playerRoot.rotation;
+        Quaternion playerStart = playerTurnTarget.rotation;
         Quaternion enemyStart = enemyRoot.rotation;
 
         float elapsed = 0f;
@@ -140,8 +146,8 @@ public class CombatPresentationController : MonoBehaviour
             float t = Mathf.Clamp01(elapsed / rotationDuration);
             float smoothT = t * t * (3f - 2f * t);
 
-            if (playerRoot != null)
-                playerRoot.rotation = Quaternion.Slerp(
+            if (playerTurnTarget != null)
+                playerTurnTarget.rotation = Quaternion.Slerp(
                     playerStart, playerTargetRotation, smoothT);
 
             if (enemyRoot != null)
@@ -151,8 +157,8 @@ public class CombatPresentationController : MonoBehaviour
             yield return null;
         }
 
-        if (playerRoot != null)
-            playerRoot.rotation = playerTargetRotation;
+        if (playerTurnTarget != null)
+            playerTurnTarget.rotation = playerTargetRotation;
 
         if (enemyRoot != null)
             enemyRoot.rotation = enemyTargetRotation;
@@ -446,8 +452,8 @@ public class CombatPresentationController : MonoBehaviour
         if (!presentationActive)
             return;
 
-        if (playerRoot != null)
-            playerRoot.rotation = originalPlayerRotation;
+        if (playerTurnTarget != null)
+            playerTurnTarget.rotation = originalPlayerRotation;
 
         if (enemyRoot != null)
             enemyRoot.rotation = originalEnemyRotation;
@@ -465,6 +471,7 @@ public class CombatPresentationController : MonoBehaviour
             explorationCameraInput.enabled = true;
 
         playerRoot = null;
+        playerTurnTarget = null;
         enemyRoot = null;
         playerCharacterController = null;
 

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 81dfc6b24961d6d41b5d50b766a5bfd2, type: 3}
+  m_Name: Tablet_2_LittlePrince
+  m_EditorClassIdentifier: Assembly-CSharp::TabletDefinition
+  displayName: Tablet
+  description: "The Ba\u0161ka Tablet is a significant source for the history of
+    the Croatian language and the Croatian recension of the Glagolitic script. It
+    demonstrates the sovereignty of the Croatian King Zvonimir as the donor of a
+    landholding on the island. Beyond its linguistic and literary value, the tablet
+    holds historical significance as it marks the first mention of the name of the
+    Croatian people and King Zvonimir in the Croatian language."
+  icon: {fileID: 0}

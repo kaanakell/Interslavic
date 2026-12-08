@@ -40,6 +40,8 @@ public class CombatManager : MonoBehaviour
     private bool defending;
     private bool playerWasDefeated;
 
+    public event System.Action<CombatEncounter> EncounterWon;
+
     public bool IsCombatActive =>
         state != CombatState.Inactive;
 
@@ -429,10 +431,12 @@ public class CombatManager : MonoBehaviour
         if (activeInteractor != null)
             activeInteractor.enabled = true;
 
-        if (finishedEncounter != null &&
-            !finishedEncounter.IsDefeated)
+        if (finishedEncounter != null)
         {
-            finishedEncounter.ResetEncounterTrigger();
+            if (finishedEncounter.IsDefeated)
+                EncounterWon?.Invoke(finishedEncounter);
+            else
+                finishedEncounter.ResetEncounterTrigger();
         }
 
         currentEncounter = null;

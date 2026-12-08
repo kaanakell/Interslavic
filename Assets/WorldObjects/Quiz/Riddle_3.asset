@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 760e66267ad27494bb73e0258e248bdb, type: 3}
+  m_Name: Riddle_3
+  m_EditorClassIdentifier: Assembly-CSharp::QuestionData
+  instruction: Riddle me this?
+  audioClip: {fileID: 0}
+  spokenText: "I'm tall when I'm young, and I'm short when I'm old. What am I? /
+    Kogda jesm mlady, jesm vysoky, a kogda jesm stary, jesm nizky. \u010Cto ja jesm?"
+  options:
+  - "A tree / Dr\u011Bvo"
+  - "A man / \u010Celov\u011Bk"
+  - A mountain / Gora
+  - "A candle / Sv\u011B\u010Da"
+  correctIndex: 3
+  explanation: "A candle / Sv\u011B\u010Da"

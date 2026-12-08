@@ -48,7 +48,6 @@ public class PlayerInteractor : MonoBehaviour
 
     private IInteractable FindBest()
     {
-        Vector3 forward = facing != null ? facing.forward : transform.forward;
         Vector3 origin = transform.position;
 
         int count = Physics.OverlapSphereNonAlloc(origin, range, hits, interactableMask, QueryTriggerInteraction.Collide);
@@ -69,9 +68,6 @@ public class PlayerInteractor : MonoBehaviour
             Vector3 toTarget = col.ClosestPoint(origin) - origin;
             toTarget.y = 0f;
             float distance = toTarget.magnitude;
-
-            // Inside the cone? Objects we're basically touching always count.
-            if (distance > 0.1f && Vector3.Angle(forward, toTarget) > viewAngle * 0.5f) continue;
 
             if (distance < bestDistance)
             {

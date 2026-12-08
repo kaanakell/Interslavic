@@ -3,13 +3,14 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Opens mini games as overlays and freezes the 3D world while they run.
-/// Every mini game (quiz now, instrument later) goes through here, so pause/unpause logic exists once.
+/// Opens mini games (and dialogue) as overlays and freezes the 3D world while they run.
+/// Every overlay goes through here, so pause/unpause logic exists once.
 /// </summary>
 public class MiniGameHost : MonoBehaviour
 {
     [SerializeField] private QuizUI quizUI;
     [SerializeField] private RhythmGameUI rhythmUI;
+    [SerializeField] private DialogueUI dialogueUI;
 
     [Tooltip("Gameplay components to switch off while a mini game is open: PlayerController, PlayerInteractor, " +
              "the Cinemachine Input Axis Controller (otherwise the mouse still orbits the camera).")]
@@ -38,6 +39,16 @@ public class MiniGameHost : MonoBehaviour
 
         Enter();
         rhythmUI.Open(chart, passed => StartCoroutine(Exit(passed, onFinished)));
+        return true;
+    }
+
+    /// <returns>false if something is already open or the dialogue is missing/empty.</returns>
+    public bool StartDialogue(DialogueData dialogue, Action<bool> onFinished)
+    {
+        if (IsOpen || dialogue == null || dialogue.Lines.Count == 0 || dialogueUI == null) return false;
+
+        Enter();
+        dialogueUI.Open(dialogue, done => StartCoroutine(Exit(done, onFinished)));
         return true;
     }
 

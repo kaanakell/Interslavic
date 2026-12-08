@@ -187,7 +187,6 @@ GameObject:
   - component: {fileID: 1442019797392215233}
   - component: {fileID: 4629216012632548179}
   - component: {fileID: 6423871686043775074}
-  - component: {fileID: 6585114882309648092}
   - component: {fileID: 9047737203531185660}
   m_Layer: 0
   m_Name: Player
@@ -294,25 +293,6 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &6585114882309648092
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9197807495921134767}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 29183cdc0ecf6bd4aa6136e3705eac8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
-  interactAction: {fileID: 0}
-  facing: {fileID: 8172854277325622937}
-  range: 2.01
-  viewAngle: 120
-  interactableMask:
-    serializedVersion: 2
-    m_Bits: 64
 --- !u!114 &9047737203531185660
 MonoBehaviour:
   m_ObjectHideFlags: 0

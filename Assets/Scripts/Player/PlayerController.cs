@@ -82,6 +82,15 @@ public class PlayerController : MonoBehaviour
     /// <summary>Combat will read this later: true while the roll should make the player untouchable.</summary>
     public bool IsDodging => state == State.Dodging;
 
+    /// <summary>Called after a teleport so falling speed and dodges don't carry over.</summary>
+    public void ResetMotion()
+    {
+        verticalVelocity = 0f;
+        currentSpeed = 0f;
+        dodgeTimer = 0f;
+        state = State.Locomotion;
+    }
+
     // ---- Unity lifecycle --------------------------------------------------
     private void Awake()
     {
