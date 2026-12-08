@@ -19,5 +19,5 @@ MonoBehaviour:
     landholding on the island. Beyond its linguistic and literary value, the tablet
     holds historical significance as it marks the first mention of the name of the
     Croatian people and King Zvonimir in the Croatian language."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: b85a6685bb996dc48a61712c8d553083, type: 3}
   descriptionAudio: {fileID: 8300000, guid: e2f6bcc9918cce74890028c11d225e86, type: 3}

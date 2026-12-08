@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Tablet_3_Combat
   m_EditorClassIdentifier: Assembly-CSharp::TabletDefinition
   displayName: "Ba\u0161\u010Danska Piece"
-  description: Combat
-  icon: {fileID: 0}
+  description: The End
+  icon: {fileID: 21300000, guid: 06d1d1eb719c71a41b475124d594f934, type: 3}
   descriptionAudio: {fileID: 0}
