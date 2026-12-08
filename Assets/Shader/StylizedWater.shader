@@ -51,6 +51,7 @@ Shader "Interslavic/Stylized Water"
             HLSLPROGRAM
             #pragma vertex vert
             #pragma fragment frag
+            #pragma multi_compile_fog
 
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
@@ -86,6 +87,7 @@ Shader "Interslavic/Stylized Water"
                 float4 positionCS : SV_POSITION;
                 float3 positionWS : TEXCOORD0;
                 float4 screenPos  : TEXCOORD1;
+                half fogFactor    : TEXCOORD2;
             };
 
             // ---------------- Noise ----------------
@@ -155,6 +157,7 @@ Shader "Interslavic/Stylized Water"
                 output.positionWS = positionWS;
                 output.positionCS = TransformWorldToHClip(positionWS);
                 output.screenPos = ComputeScreenPos(output.positionCS);
+                output.fogFactor = ComputeFogFactor(output.positionCS.z);
                 return output;
             }
 
@@ -194,6 +197,8 @@ Shader "Interslavic/Stylized Water"
 
                 col.rgb = lerp(col.rgb, _FoamColor.rgb, foam);
                 col.a = max(col.a, foam * _FoamColor.a);
+
+                col.rgb = MixFog(col.rgb, input.fogFactor);
 
                 return half4(col);
             }

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// On-screen quest indicator: objective text, "1/3" counter, one icon slot per tablet piece, and a short
-/// "piece found" toast. Hidden until the quest is accepted. Only listens to events, owns no game state.
+/// "piece found" toast. Hidden until the quest is accepted, and hidden while a mini game or dialogue is open.
 /// "root" must be a child object (same rule as InteractionPromptUI).
 /// </summary>
 public class QuestHUD : MonoBehaviour
@@ -21,6 +21,8 @@ public class QuestHUD : MonoBehaviour
     [Header("References")]
     [SerializeField] private QuestGiver quest;
     [SerializeField] private TabletTracker tracker;
+    [SerializeField] private MiniGameHost host;
+    [SerializeField] private CombatManager combat;
     [SerializeField] private GameObject root;
 
     [Header("Labels")]
@@ -69,6 +71,24 @@ public class QuestHUD : MonoBehaviour
         }
     }
 
+    // Update still runs while Time.timeScale is 0, so this reacts the moment a mini game opens or closes.
+    private void Update()
+    {
+        UpdateVisibility();
+    }
+
+    private void UpdateVisibility()
+    {
+        if (root == null) return;
+
+        bool visible = (quest == null || quest.IsAccepted) &&
+                       (host == null || !host.IsOpen) &&
+                       (combat == null || !combat.IsCombatActive);
+
+        if (root.activeSelf != visible)
+            root.SetActive(visible);
+    }
+
     private void OnDelivered(TabletDefinition _) => Refresh();
 
     private void OnCollected(TabletDefinition tablet)
@@ -88,7 +108,7 @@ public class QuestHUD : MonoBehaviour
 
     private void Refresh()
     {
-        if (root != null) root.SetActive(quest == null || quest.IsAccepted);
+        UpdateVisibility();
         if (tracker == null) return;
 
         foreach (Slot slot in slots)

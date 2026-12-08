@@ -26,17 +26,17 @@ Material:
     m_Ints: []
     m_Floats:
     - _DepthMaxDistance: 3
-    - _FoamDistance: 0.45
-    - _FoamScale: 9.67
-    - _FoamSpeed: 0.35
-    - _FresnelPower: 2.38
-    - _RippleScale: 1.58
-    - _RippleSpeed: 2.31
-    - _RippleStrength: 0.32
-    - _SpecularSharpness: 345
-    - _SpecularStrength: 0.17
+    - _FoamDistance: 2
+    - _FoamScale: 7.06
+    - _FoamSpeed: 0.83
+    - _FresnelPower: 3.29
+    - _RippleScale: 1
+    - _RippleSpeed: 2
+    - _RippleStrength: 0.451
+    - _SpecularSharpness: 204
+    - _SpecularStrength: 0.24
     - _WaveHeight: 1
-    - _WaveLength: 7.23
+    - _WaveLength: 5
     - _WaveSpeed: 0.8
     m_Colors:
     - _DeepColor: {r: 0.02, g: 0.19999996, b: 0.37999994, a: 0.92}
