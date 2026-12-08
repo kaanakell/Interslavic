@@ -21,6 +21,9 @@ public class DialogueUI : MonoBehaviour
     [SerializeField] private bool showTranslation = true;
     [SerializeField, Min(0f)] private float charsPerSecond = 45f; // 0 = instant
 
+    [Tooltip("Optional. A 2D AudioSource (Spatial Blend 0, Play On Awake off) for voice lines.")]
+    [SerializeField] private AudioSource voiceSource;
+
     private DialogueData data;
     private Action<bool> onFinished;
     private int index;
@@ -76,6 +79,8 @@ public class DialogueUI : MonoBehaviour
     {
         DialogueLine line = data.Lines[index];
 
+        PlayVoice(line.voice); // a line without a voice clip also cuts off the previous one
+
         if (speakerLabel != null) speakerLabel.text = line.speaker;
 
         if (translationLabel != null)
@@ -113,8 +118,29 @@ public class DialogueUI : MonoBehaviour
         typing = null;
     }
 
+    private void PlayVoice(AudioClip clip)
+    {
+        if (voiceSource == null) return;
+
+        voiceSource.Stop();
+        if (clip == null) return;
+
+        voiceSource.clip = clip;
+        voiceSource.Play(); // audio keeps playing while Time.timeScale = 0
+    }
+
+    private void StopVoice()
+    {
+        if (voiceSource == null) return;
+        voiceSource.Stop();
+        voiceSource.clip = null;
+    }
+
+    private void OnDisable() => StopVoice();
+
     private void Close()
     {
+        StopVoice();
         if (root != null) root.SetActive(false);
 
         Action<bool> callback = onFinished;

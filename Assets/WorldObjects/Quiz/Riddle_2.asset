@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Riddle_2
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
   instruction: Riddle me this?
-  audioClip: {fileID: 0}
+  audioClip: {fileID: 8300000, guid: 8b45d79fb7ef033479516bb6437e13d9, type: 3}
   spokenText: "If you feed it, it lives; if you water it, it dies. / Ako li ty bude\u0161
     jego krmiti, on bude \u017Eivy, ako li ty bude\u0161 jego polivati, on bude umr\u011Bti."
   options:

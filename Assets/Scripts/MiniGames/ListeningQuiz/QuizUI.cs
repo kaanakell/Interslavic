@@ -46,6 +46,7 @@ public class QuizUI : MonoBehaviour
     [SerializeField] private Color correctColor = new Color(0.62f, 0.9f, 0.62f);
     [SerializeField] private Color wrongColor = new Color(0.95f, 0.55f, 0.55f);
 
+    private QuizData quizData;
     private QuizSession session;
     private Action<bool> onFinished;
     private TMP_Text[] optionLabels;
@@ -79,6 +80,7 @@ public class QuizUI : MonoBehaviour
     {
         StopAudio(); // start from silence, whatever was playing before
         onFinished = finishedCallback;
+        quizData = data;
         session = new QuizSession(data);
 
         if (titleLabel != null) titleLabel.text = data.Title;
@@ -179,6 +181,7 @@ public class QuizUI : MonoBehaviour
         if (selectedIndex < 0 || session.State != QuizState.Answering) return;
 
         bool correct = session.Submit(selectedIndex);
+        PlayAnswerSound(correct);
 
         // Lock the options and color them: chosen one green/red, correct one always green.
         for (int i = 0; i < optionButtons.Length; i++)
@@ -227,6 +230,18 @@ public class QuizUI : MonoBehaviour
         audioSource.Stop();
         audioSource.clip = session.Current.AudioClip;
         audioSource.Play(); // audio keeps playing while Time.timeScale = 0
+    }
+
+    // Yes/no sound from the quiz asset. Cuts off the question audio first, so the two never overlap.
+    private void PlayAnswerSound(bool correct)
+    {
+        if (quizData == null) return;
+
+        AudioClip clip = correct ? quizData.CorrectSound : quizData.WrongSound;
+        if (clip == null) return;
+
+        audioSource.Stop();
+        audioSource.PlayOneShot(clip);
     }
 
     // Stops playback and also clears the clip, so nothing can restart it later by accident.

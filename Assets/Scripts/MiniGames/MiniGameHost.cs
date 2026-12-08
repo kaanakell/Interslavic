@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 /// <summary>
-/// Opens mini games (and dialogue) as overlays and freezes the 3D world while they run.
+/// Opens mini games, dialogue and the tablet viewer as overlays and freezes the 3D world while they run.
 /// Every overlay goes through here, so pause/unpause logic exists once.
 /// </summary>
 public class MiniGameHost : MonoBehaviour
@@ -11,6 +11,7 @@ public class MiniGameHost : MonoBehaviour
     [SerializeField] private QuizUI quizUI;
     [SerializeField] private RhythmGameUI rhythmUI;
     [SerializeField] private DialogueUI dialogueUI;
+    [SerializeField] private TabletViewerUI tabletViewerUI;
 
     [Tooltip("Gameplay components to switch off while a mini game is open: PlayerController, PlayerInteractor, " +
              "the Cinemachine Input Axis Controller (otherwise the mouse still orbits the camera).")]
@@ -49,6 +50,16 @@ public class MiniGameHost : MonoBehaviour
 
         Enter();
         dialogueUI.Open(dialogue, done => StartCoroutine(Exit(done, onFinished)));
+        return true;
+    }
+
+    /// <returns>false if something is already open or the tablet/viewer is missing.</returns>
+    public bool StartTabletView(TabletDefinition tablet, Action<bool> onFinished)
+    {
+        if (IsOpen || tablet == null || tabletViewerUI == null) return false;
+
+        Enter();
+        tabletViewerUI.Open(tablet, done => StartCoroutine(Exit(done, onFinished)));
         return true;
     }
 

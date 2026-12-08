@@ -19,4 +19,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: b8c92862e30e6134c82536efb3cb69fa, type: 2}
   shuffleQuestions: 1
   shuffleOptions: 1
-  maxMistakes: 0
+  maxMistakes: 1
+  correctSound: {fileID: 8300000, guid: edbab46ec90cbac4a88b67844bbf79e0, type: 3}
+  wrongSound: {fileID: 8300000, guid: 55d78b491fcfe1643a097944017ac128, type: 3}

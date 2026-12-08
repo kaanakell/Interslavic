@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Riddle_3
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
   instruction: Riddle me this?
-  audioClip: {fileID: 0}
+  audioClip: {fileID: 8300000, guid: 44553469146284645916ac63d92c8916, type: 3}
   spokenText: "I'm tall when I'm young, and I'm short when I'm old. What am I? /
     Kogda jesm mlady, jesm vysoky, a kogda jesm stary, jesm nizky. \u010Cto ja jesm?"
   options:

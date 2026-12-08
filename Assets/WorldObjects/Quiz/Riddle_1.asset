@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Riddle_1
   m_EditorClassIdentifier: Assembly-CSharp::QuestionData
   instruction: Riddle me this?
-  audioClip: {fileID: 0}
+  audioClip: {fileID: 8300000, guid: 9c379cec312d8cf4589b69f884ed1fed, type: 3}
   spokenText: "I go on red, but stop for green. What am I doing? / Ja jesm pr\u011Bhode\u010Di
     na \u010Drveny, ale zaustavjaju\u010Di se na zeleny. \u010Cto ja d\u011Blam?"
   options:

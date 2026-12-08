@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 81dfc6b24961d6d41b5d50b766a5bfd2, type: 3}
   m_Name: Tablet_3_Combat
   m_EditorClassIdentifier: Assembly-CSharp::TabletDefinition
-  displayName: Tablet
+  displayName: "Ba\u0161\u010Danska Piece"
   description: Combat
   icon: {fileID: 0}
+  descriptionAudio: {fileID: 0}

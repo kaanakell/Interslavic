@@ -20,3 +20,4 @@ MonoBehaviour:
     translation: "Did you already visit the chapel? The Ba\u0161\u0107anska plo\u010Da
       is gone! I heard some commotion during the night, but thought it\u2019s those
       damn kids again. We must have it back!"
+    voice: {fileID: 8300000, guid: d5182f3d839bf6046b6eb24f79ef6cf7, type: 3}

@@ -12,6 +12,9 @@ public class DialogueLine
 
     [Tooltip("Optional smaller subtitle (e.g. the English version).")]
     [TextArea(2, 6)] public string translation;
+
+    [Tooltip("Optional voice line, played when this line appears.")]
+    public AudioClip voice;
 }
 
 /// <summary>
